@@ -79,6 +79,15 @@ Run `idf.py fullclean` if the project was built before, and flash the bootloader
 
 ## Tested with
 
-<!-- tested -->
+Checked on hardware in December 2026 with ESP-IDF 5.5.7.
+
+| Board | Speaker | Found after a reset | Unplug and replug |
+|---|---|---|---|
+| ESP32-S3 (rev 0.2, 8 MB) | `0020:0b21` (48 kHz, 2 ch, 16 bit, synchronous) | 40 of 40, about 1.15 s after boot | resumes by itself |
+| ESP32-P4 (rev 3.2) | `1908:2220` (48 kHz, 2 ch, 16 bit, adaptive) | 24 of 24, about 0.7 s after boot | resumes by itself |
+
+- The speaker lost after a reset of the S3 was `1908:2220`. The fix was proven in the firmware this library was taken from; the library itself has not been tried with that speaker on the S3
+- The workaround for `4C4A:4155` comes from an earlier project and has not been tried with this library
+- Not tried on hardware: 24/32 bit speakers, 44.1 kHz speakers, playing for hours
 
 [MIT License](LICENSE)
