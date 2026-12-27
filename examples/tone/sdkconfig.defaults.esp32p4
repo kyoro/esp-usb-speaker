@@ -1,0 +1,2 @@
+# Chips before revision 3.0 need this turned off
+CONFIG_ESP32P4_REV_MIN_300=y

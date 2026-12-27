@@ -1,0 +1,16 @@
+# Tells when the bootloader hook of the ESP32-S3 is missing. Without it some speakers are not found.
+if(CONFIG_IDF_TARGET_ESP32S3 AND NOT BOOTLOADER_BUILD)
+    idf_build_get_property(usb_speaker_project PROJECT_DIR)
+    file(GLOB usb_speaker_lists "${usb_speaker_project}/bootloader_components/*/CMakeLists.txt")
+    set(usb_speaker_hook FALSE)
+    foreach(usb_speaker_list ${usb_speaker_lists})
+        file(STRINGS "${usb_speaker_list}" usb_speaker_lines REGEX "^[^#]*bootloader/hook\\.cmake")
+        if(usb_speaker_lines)
+            set(usb_speaker_hook TRUE)
+        endif()
+    endforeach()
+    if(NOT usb_speaker_hook)
+        message(WARNING "esp-usb-speaker: the bootloader hook is not in this project, so some speakers "
+                        "will not be found after a reset. See \"ESP32-S3\" in the README.")
+    endif()
+endif()

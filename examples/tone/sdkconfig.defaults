@@ -1,0 +1,7 @@
+# The console must not use the USB port of the speaker
+CONFIG_ESP_CONSOLE_UART_DEFAULT=y
+CONFIG_ESP_CONSOLE_SECONDARY_NONE=y
+# Descriptors of speakers are often longer than the default 256 bytes
+CONFIG_USB_HOST_CONTROL_TRANSFER_MAX_SIZE=2048
+# Room for packets above 192 bytes (48 kHz stereo and more) on the ESP32-S3
+CONFIG_USB_HOST_HW_BUFFER_BIAS_PERIODIC_OUT=y

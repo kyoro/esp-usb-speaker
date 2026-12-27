@@ -1,0 +1,9 @@
+version: "0.1.0"
+description: Play PCM on a USB speaker (USB Audio Class 1.0) with the ESP32-S3 and ESP32-P4. Hot-plugging, recovery and resampling included.
+url: https://github.com/kyoro/esp-usb-speaker
+repository: https://github.com/kyoro/esp-usb-speaker.git
+license: MIT
+tags: [usb, usb-host, audio, speaker, uac]
+targets: [esp32s3, esp32p4]
+dependencies:
+  idf: ">=5.5,<6.0"
